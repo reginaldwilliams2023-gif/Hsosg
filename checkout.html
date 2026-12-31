@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Velmora Checkout</title>
+  <link rel="stylesheet" href="/platform.css">
+</head>
+<body data-platform-page="checkout">
+  <header class="platform-nav">
+    <a class="platform-brand" href="/"><span>V</span> VELMORA</a>
+    <nav aria-label="Velmora checkout"><a href="/index.html">Marketplace</a><a href="/wallet.html">Wallet</a><a href="/support.html">Support</a></nav>
+  </header>
+  <main class="platform-shell">
+    <section class="platform-hero">
+      <div><span class="platform-kicker">SECURE CHECKOUT</span><h1>Review before payment setup.</h1>
+        <p>Orders can be recorded only in pending-payment status until a verified payment provider is configured.</p></div>
+    </section>
+    <section class="platform-grid">
+      <article class="platform-panel">
+        <div class="panel-heading"><div><span class="platform-kicker">CART</span><h2>Order summary</h2></div></div>
+        <div id="checkoutCart" class="campaign-list">Loading cart…</div>
+      </article>
+      <article class="platform-panel">
+        <div class="panel-heading"><div><span class="platform-kicker">ORDER</span><h2>Place pending order</h2></div></div>
+        <form id="checkoutForm" class="platform-form">
+          <label>Contact email<input name="email" type="email" required autocomplete="email"></label>
+          <label>Delivery address<textarea name="address" rows="4" maxlength="500" placeholder="Address is saved in the tracking workflow only after it is connected"></textarea></label>
+          <button class="platform-primary" type="submit">Create pending-payment order</button>
+          <p class="platform-note" id="checkoutNotice">No card or bank details are collected. No payment is fabricated or confirmed.</p>
+        </form>
+        <div id="checkoutResult" class="tracking-summary"></div>
+      </article>
+    </section>
+  </main>
+  <div id="platformToast" class="platform-toast" role="status" aria-live="polite"></div>
+  <script src="/supabase-config.js"></script>
+  <script type="module" src="/platform.js"></script>
+</body>
+</html>

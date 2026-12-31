@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#031D17">
+  <meta name="description" content="Velmora is a global marketplace to discover independent vendors, new collections and products across categories.">
+
+  <title>VELMORA — A World of Finds</title>
+
+  <!-- Premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Our custom design system -->
+  <link rel="stylesheet" href="shared/design-tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="storefront.css">
+</head>
+
+<body>
+  <!-- Ambient background effects -->
+  <div class="ambient ambient-green"></div>
+  <div class="ambient ambient-blue"></div>
+
+  <aside class="vm-desktop-sidebar" aria-label="Velmora primary navigation">
+    <a class="vm-sidebar-brand" href="#home" aria-label="Velmora home">
+      <span class="vm-logo-symbol">V</span>
+      <span class="vm-logo-name">Velmora</span>
+    </a>
+    <span class="vm-sidebar-label">Discover</span>
+    <nav class="vm-sidebar-nav" aria-label="Discover">
+      <a class="vm-sidebar-link active" href="#home"><span aria-hidden="true">⌂</span><b>Home</b></a>
+      <a class="vm-sidebar-link" href="#trending"><span aria-hidden="true">⌘</span><b>Marketplace</b></a>
+      <a class="vm-sidebar-link" href="#reels"><span aria-hidden="true">▷</span><b>Product Reels</b></a>
+      <a class="vm-sidebar-link" href="#trending"><span aria-hidden="true">★</span><b>Top Rated</b></a>
+      <a class="vm-sidebar-link" href="#vendors"><span aria-hidden="true">◈</span><b>Vendor Ads</b></a>
+      <a class="vm-sidebar-link" href="#vendors"><span aria-hidden="true">◎</span><b>Vendor Stores</b></a>
+    </nav>
+    <span class="vm-sidebar-label">Your space</span>
+    <nav class="vm-sidebar-nav" aria-label="Your space">
+      <button class="vm-sidebar-link" type="button" data-action="open-account-section" data-section="messages"><span aria-hidden="true">✉</span><b>Messages</b></button>
+      <button class="vm-sidebar-link" type="button" data-action="open-account-section" data-section="notifications"><span aria-hidden="true">♢</span><b>Notifications</b></button>
+      <button class="vm-sidebar-link admin-shortcut" type="button" data-action="open-account" hidden><span aria-hidden="true">⚑</span><b>Admin panel</b></button>
+      <button class="vm-sidebar-link" type="button" data-action="open-cart"><span aria-hidden="true">♧</span><b>Cart</b><em id="sidebarCartCount">0</em></button>
+      <button class="vm-sidebar-link" type="button" data-action="open-account"><span aria-hidden="true">◉</span><b>My Account</b></button>
+      <button class="vm-sidebar-link" type="button" data-action="open-account"><span aria-hidden="true">⚙</span><b>Settings</b></button>
+    </nav>
+    <button class="vm-sidebar-vendor" type="button" data-action="open-account">
+      <span aria-hidden="true">🚀</span>
+      <span><b>Become a Vendor</b><small>Start selling globally</small></span>
+      <strong>↗</strong>
+    </button>
+  </aside>
+
+  <!-- Announcement bar -->
+  <div class="vm-announcement">
+    <p>
+      A GLOBAL MARKETPLACE
+      <span>✦</span>
+      INDEPENDENT VENDORS. ENDLESS DISCOVERY.
+    </p>
+  </div>
+
+  <!-- Main navigation -->
+  <header class="vm-navbar">
+    <nav class="vm-nav-inner" aria-label="Main navigation">
+
+      <a class="vm-logo" href="#home" aria-label="Velmora home">
+        <span class="vm-logo-symbol">V</span>
+        <span class="vm-logo-name">VELMORA<span class="brand-dot">.</span></span>
+      </a>
+
+      <form class="vm-search" id="searchForm" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          id="productSearch"
+          type="search"
+          placeholder="Search products, brands and more..."
+          aria-label="Search products"
+        >
+        <button type="submit" aria-label="Submit search">Search</button>
+      </form>
+
+      <div class="vm-nav-actions">
+        <button class="vm-icon-button" id="currencyButton" type="button">
+          NGN ₦
+        </button>
+
+        <button class="vm-icon-button" id="wishlistButton" type="button">
+          ♡ <span class="action-label">Wishlist</span>
+          <span class="count-badge" id="wishlistCount">0</span>
+        </button>
+
+        <button class="vm-icon-button" id="accountButton" type="button">
+          ♙ <span class="action-label">Account</span>
+        </button>
+
+        <button class="vm-icon-button" id="cartButton" type="button">
+          ♧ <span class="action-label">Cart</span>
+          <span class="count-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <nav class="vm-nav-links" aria-label="Shop navigation">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#categories" class="nav-link">Categories</a>
+      <a href="#trending" class="nav-link">Trending</a>
+      <a href="#reels" class="nav-link">Reels</a>
+      <a href="#discover" class="nav-link">Discover</a>
+      <a href="#vendors" class="nav-link">Vendors</a>
+      <a href="#ai-shopping" class="nav-link">Velmora AI ✦</a>
+      <a href="#deals" class="nav-link">Exclusive Deals</a>
+      <a href="#sell" class="nav-link">Sell on Velmora ↗</a>
+      <button class="nav-link admin-shortcut" type="button" data-action="open-account" hidden>Admin panel ↗</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Cinematic hero section -->
+    <section class="hero-section" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          THE WORLD, A LITTLE CLOSER
+        </div>
+
+        <h1>
+          Discover more.
+          <span class="gradient-text">Shop your world.</span>
+        </h1>
+
+        <p class="hero-description">
+          Explore independent vendors, new finds and products across categories
+          — all in one connected marketplace.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#trending">
+            Explore the marketplace <span>↗</span>
+          </a>
+
+          <a class="button button-secondary" href="#vendors">
+            Meet our vendors <span>→</span>
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-avatars" aria-hidden="true">
+            <span>R</span><span>A</span><span>M</span><span>J</span>
+          </div>
+          <p>
+            A world of possibilities.
+            <strong>One destination.</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Featured futuristic shopping experience">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+
+        <div class="hero-glass-card">
+          <span class="card-kicker">A WORLD OF INDEPENDENT SHOPS</span>
+          <div class="hero-monogram">V</div>
+          <p>One marketplace. More to discover.</p>
+          <span class="live-indicator">GLOBAL • INDEPENDENT • CONNECTED</span>
+        </div>
+
+        <div class="floating-chip chip-top">
+          <span class="chip-icon">✦</span>
+          <span><strong>Explore every category</strong><small>Find something unexpected</small></span>
+        </div>
+
+        <div class="floating-chip chip-bottom">
+          <span class="chip-icon">↗</span>
+          <span><strong>Independent vendors</strong><small>One connected marketplace</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marketplace statistics -->
+    <section class="stats-strip" aria-label="Marketplace highlights">
+      <div class="stat-item">
+        <strong>GLOBAL</strong>
+        <span>One connected marketplace</span>
+      </div>
+      <div class="stat-item">
+        <strong>CREATORS</strong>
+        <span>Discover independent sellers</span>
+      </div>
+      <div class="stat-item">
+        <strong>PERSONAL</strong>
+        <span>Shopping that feels like you</span>
+      </div>
+      <div class="stat-item">
+        <strong>LIMITLESS</strong>
+        <span>More to discover every day</span>
+      </div>
+    </section>
+
+    <section class="commerce-intelligence" aria-label="Velmora commerce experience">
+      <article class="intelligence-card vendor-intelligence">
+        <header>
+          <div>
+            <span class="section-kicker">VENDOR CONTROL CENTRE</span>
+            <h2>Grow with clarity.</h2>
+          </div>
+          <button type="button" class="text-link" data-action="open-account">Open seller workspace ↗</button>
+        </header>
+        <div class="vendor-intelligence-empty">
+          <span class="intelligence-orb" aria-hidden="true">V</span>
+          <div>
+            <strong>Seller tools, without the guesswork</strong>
+            <p>Approved vendors can manage products and Reels. Sales and order analytics are not connected.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="intelligence-card tracking-intelligence">
+        <header>
+          <div>
+            <span class="section-kicker">ORDER STATUS</span>
+            <h2>Know where it stands.</h2>
+          </div>
+          <button type="button" class="text-link" data-action="open-account-section" data-section="track-orders">View orders ↗</button>
+        </header>
+        <div class="tracking-unavailable" role="status">
+          <span aria-hidden="true">◎</span>
+          <div>
+            <strong>Carrier tracking is not connected</strong>
+            <p>Your latest order status is available in account order details when the API is online.</p>
+          </div>
+        </div>
+        <p class="tracking-empty">No live map, carrier events, or delivery estimates are currently provided.</p>
+      </article>
+    </section>
+
+    <!-- Category discovery -->
+    <section class="content-section" id="categories">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">EXPLORE YOUR INTERESTS</span>
+          <h2>Enter your <span class="gradient-text">world.</span></h2>
+          <p>From everyday essentials to extraordinary finds.</p>
+        </div>
+        <a href="#trending" class="text-link">Explore everything ↗</a>
+      </div>
+
+      <div class="category-grid">
+        <a class="category-card" href="#trending" data-category="Electronics">
+          <span class="category-number">01</span>
+          <span class="category-symbol">⌘</span>
+          <h3>Electronics</h3>
+          <p>Technology for what's next.</p>
+          <span class="category-arrow">↗</span>
+        </a>
+
+        <a class="category-card" href="#trending" data-category="Fashion">
+          <span class="category-number">02</span>
+          <span class="category-symbol">◇</span>
+          <h3>Fashion</h3>
+          <p>Define your own universe.</p>
+          <span class="category-arrow">↗</span>
+        </a>
+
+        <a class="category-card" href="#trending" data-category="Beauty">
+          <span class="category-number">03</span>
+          <span class="category-symbol">✧</span>
+          <h3>Beauty</h3>
+          <p>Your ritual. Your rules.</p>
+          <span class="category-arrow">↗</span>
+        </a>
+
+        <a class="category-card" href="#trending" data-category="Home">
+          <span class="category-number">04</span>
+          <span class="category-symbol">⌂</span>
+          <h3>Home & Living</h3>
+          <p>Make your space yours.</p>
+          <span class="category-arrow">↗</span>
+        </a>
+
+        <a class="category-card" href="#trending" data-category="Gaming">
+          <span class="category-number">05</span>
+          <span class="category-symbol">⌁</span>
+          <h3>Gaming</h3>
+          <p>Enter another dimension.</p>
+          <span class="category-arrow">↗</span>
+        </a>
+
+        <a class="category-card" href="#trending" data-category="Lifestyle">
+          <span class="category-number">06</span>
+          <span class="category-symbol">∞</span>
+          <h3>Lifestyle</h3>
+          <p>Find what moves you.</p>
+          <span class="category-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Featured products -->
+    <section class="content-section" id="trending">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">THE WORLD IS TALKING</span>
+          <h2>Trending <span class="gradient-text">right now.</span></h2>
+          <p>Explore the products catching everyone's attention.</p>
+        </div>
+        <a href="#deals" class="text-link">See all products ↗</a>
+      </div>
+
+      <div class="product-toolbar">
+        <div class="filter-chips" role="group" aria-label="Product filters">
+          <button class="filter-chip active" data-filter="All" type="button">Everything</button>
+          <button class="filter-chip" data-filter="Electronics" type="button">Tech</button>
+          <button class="filter-chip" data-filter="Fashion" type="button">Fashion</button>
+          <button class="filter-chip" data-filter="Beauty" type="button">Beauty</button>
+          <button class="filter-chip" data-filter="Home" type="button">Home</button>
+          <button class="filter-chip" data-filter="Gaming" type="button">Gaming</button>
+          <button class="filter-chip" data-filter="Lifestyle" type="button">Lifestyle</button>
+        </div>
+        <div class="toolbar-meta">
+          <span class="results-label" id="resultsCount" aria-live="polite">Discover the collection</span>
+          <label class="sort-control" for="sortProducts">
+            <span>Sort</span>
+            <select id="sortProducts">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="rating">Top rated</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- JavaScript will render product cards here. -->
+      </div>
+      <button class="button button-secondary catalog-load-more" id="productLoadMore"
+        type="button" data-action="load-more-products" hidden>Load more products</button>
+    </section>
+
+    <!-- Shoppable short-form video -->
+    <section class="content-section reels-section" id="reels" aria-labelledby="reelsHeading">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">INSPIRATION IN MOTION</span>
+          <h2 id="reelsHeading">Watch it. Love it. <span class="gradient-text">Shop it.</span></h2>
+          <p>Short videos from Velmora sellers, with live product details from the marketplace.</p>
+        </div>
+      </div>
+      <p class="reel-feed-status" id="reelFeedStatus" role="status" aria-live="polite">
+        Connect to the Velmora API to load published Reels.
+      </p>
+      <div class="reel-feed" id="reelFeed"></div>
+      <button class="button button-secondary reel-load-more" id="reelLoadMore"
+        type="button" data-action="load-more-reels" hidden>
+        Load more Reels
+      </button>
+    </section>
+
+    <!-- Featured promotion -->
+    <section class="feature-banner" id="deals">
+      <div class="feature-banner-content">
+        <span class="section-kicker">YOUR NEXT GREAT FIND</span>
+        <h2>Extraordinary finds.<br><span class="gradient-text">Unexpected joy.</span></h2>
+        <p>Discover new collections, independent sellers and products worth talking about.</p>
+        <a href="#trending" class="button button-primary">Find your next favourite ↗</a>
+      </div>
+      <div class="banner-decoration" aria-hidden="true">V</div>
+    </section>
+
+    <!-- Social discovery -->
+    <section class="content-section" id="discover">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">MORE THAN PRODUCTS</span>
+          <h2>Discover. Watch. <span class="gradient-text">Shop.</span></h2>
+          <p>A future where inspiration and shopping belong together.</p>
+        </div>
+      </div>
+
+      <div class="discovery-grid">
+        <article class="discovery-card">
+          <span class="discovery-icon">◉</span>
+          <h3>Discover new obsessions</h3>
+          <p>Explore emerging trends, new collections and products you didn't know you needed.</p>
+          <a href="#trending" class="text-link">Start discovering ↗</a>
+        </article>
+
+        <article class="discovery-card">
+          <span class="discovery-icon">▷</span>
+          <h3>Stories that inspire</h3>
+          <p>Our future social-shopping experience will connect creators, stories and products.</p>
+          <a href="#vendors" class="text-link">Meet the creators ↗</a>
+        </article>
+
+        <article class="discovery-card">
+          <span class="discovery-icon">✦</span>
+          <h3>Made for your taste</h3>
+          <p>Build a shopping experience that reflects your interests and personal style.</p>
+          <a href="#ai-shopping" class="text-link">Explore the possibilities ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Vendor marketplace -->
+    <section class="content-section vendor-section" id="vendors">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">EVERY GREAT BRAND HAS A STORY</span>
+          <h2>Meet your next <span class="gradient-text">favourite seller.</span></h2>
+          <p>A marketplace built to give independent businesses a place to shine.</p>
+        </div>
+      </div>
+
+      <div class="vendor-callout">
+        <div>
+          <span class="section-kicker">YOUR BUSINESS. YOUR IDENTITY.</span>
+          <h3>Own your corner of Velmora.</h3>
+          <p>Approved sellers can manage products and stock, and share shoppable Reels with Velmora customers.</p>
+        </div>
+        <a href="#sell" class="button button-primary">Become a seller ↗</a>
+      </div>
+      <div class="vendor-discovery">
+        <div class="vendor-search-heading">
+          <span class="section-kicker">APPROVED STORES</span>
+          <h3>Find your next favourite shop.</h3>
+          <p>Search store names, vendors, products, categories, and keywords.</p>
+        </div>
+        <form class="vendor-search-form" id="vendorSearchForm" role="search">
+          <label class="sr-only" for="vendorSearchInput">Search vendors, stores, and products</label>
+          <input id="vendorSearchInput" type="search" maxlength="100"
+            placeholder="Search vendors, stores, products…" autocomplete="off">
+          <button class="button button-primary" type="submit">Search</button>
+        </form>
+        <p class="vendor-search-status" id="vendorSearchStatus" role="status" aria-live="polite">
+          Search approved vendors and their published products.
+        </p>
+        <div class="vendor-search-results" id="vendorSearchResults"></div>
+        <button class="button button-secondary vendor-load-more" id="vendorLoadMore"
+          type="button" data-action="load-more-vendors" hidden>Load more stores</button>
+      </div>
+    </section>
+
+    <!-- AI shopping concept -->
+    <section class="content-section ai-section" id="ai-shopping">
+      <div class="ai-panel">
+        <div class="ai-orb" aria-hidden="true">✦</div>
+        <div class="ai-copy">
+          <span class="section-kicker">A NEW WAY TO DISCOVER</span>
+          <h2>Meet your future<br><span class="gradient-text">shopping companion.</span></h2>
+          <p>Velmora AI is a planned assistant for product discovery, recommendations and smarter shopping decisions.</p>
+          <button class="button button-secondary" id="aiInfoButton" type="button">
+            Discover Velmora AI ↗
+          </button>
+          <p class="ai-message" id="aiMessage" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Become a seller -->
+    <section class="content-section" id="sell">
+      <div class="seller-banner">
+        <div>
+          <span class="section-kicker">BUILD SOMETHING EXTRAORDINARY</span>
+          <h2>Your products.<br>Our <span class="gradient-text">global vision.</span></h2>
+          <p>We're building the foundations for a marketplace where sellers can grow their brands and reach new customers.</p>
+        </div>
+        <a href="#vendors" class="button button-primary">Explore selling on Velmora ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Premium footer -->
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand-column">
+        <a class="vm-logo" href="#home">
+          <span class="vm-logo-symbol">V</span>
+          <span class="vm-logo-name">VELMORA<span class="brand-dot">.</span></span>
+        </a>
+        <p>More than a marketplace. A new dimension of discovery.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Discover</h3>
+        <a href="#categories">Categories</a>
+        <a href="#trending">Trending products</a>
+        <a href="#discover">Inspiration</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>For businesses</h3>
+        <a href="#vendors">Our vendors</a>
+        <a href="#sell">Sell on Velmora</a>
+        <a href="#sell">Grow your brand</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Our vision</h3>
+        <a href="#ai-shopping">Velmora AI</a>
+        <a href="#home">Our marketplace</a>
+        <a href="#home">Global discovery</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="currentYear">2026</span> VELMORA. Built for what's next.</p>
+      <a href="#home">Back to the top ↑</a>
+    </div>
+  </footer>
+
+  <nav class="vm-mobile-nav" aria-label="Mobile navigation">
+    <a class="active" href="#home"><span aria-hidden="true">⌂</span><small>Home</small></a>
+    <a href="#trending"><span aria-hidden="true">⌘</span><small>Shop</small></a>
+    <a href="#reels"><span aria-hidden="true">▷</span><small>Reels</small></a>
+    <button type="button" data-action="open-cart"><span aria-hidden="true">♧</span><small>Cart</small><em id="mobileCartCount">0</em></button>
+    <button type="button" data-action="open-account"><span aria-hidden="true">◉</span><small>Account</small></button>
+  </nav>
+
+  <!-- Lightweight notification area -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="false"></div>
+
+  <dialog class="shop-dialog" id="shopDialog" aria-labelledby="shopDialogTitle">
+    <div class="shop-dialog-panel">
+      <button class="shop-dialog-close" type="button" data-action="close-dialog" aria-label="Close dialog">×</button>
+      <div id="shopDialogContent" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <!-- Our interaction logic -->
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

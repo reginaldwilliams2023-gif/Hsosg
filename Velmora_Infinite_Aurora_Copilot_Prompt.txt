@@ -1,0 +1,530 @@
+PROJECT: VELMORA — INFINITE SPECTRUM
+MISSION: THE ULTIMATE FUTURISTIC CSS COLOUR TRANSFORMATION.
+
+Act as a world-class UI/UX designer, luxury brand strategist,
+creative director, colour scientist, and senior CSS engineer.
+
+Your task is to transform the existing Velmora website into
+an extraordinary, premium, futuristic, visually unforgettable
+global e-commerce platform.
+
+I do not want an ordinary colour change.
+
+I want a sophisticated, breathtaking visual identity that
+combines luxury, advanced technology, elegance, creativity,
+and the entire visible colour spectrum.
+
+The result must look professionally designed, expensive,
+futuristic, coherent, and ready for a global audience.
+
+IMPORTANT: Inspect my existing project before making changes.
+Work directly with my current files and preserve all existing
+functionality, components, JavaScript, and responsive layouts.
+
+==================================================
+1. THE VELMORA INFINITE AURORA COLOUR SYSTEM
+==================================================
+
+Create a unique visual identity called:
+
+VELMORA INFINITE AURORA.
+
+Use the following colours as the foundation of the design:
+
+OBSIDIAN BLACK: #05070A
+MIDNIGHT BLACK: #090D12
+DEEP NAVY: #0C1420
+GRAPHITE: #151C27
+ELEVATED SURFACE: #172330
+
+LIQUID EMERALD: #00E5A8
+DEEP EMERALD: #008F70
+NEON LIME: #B8FF5C
+ELECTRIC CYAN: #00D9FF
+ARCTIC BLUE: #4285FF
+COSMIC INDIGO: #665CFF
+HOLOGRAPHIC VIOLET: #A66BFF
+ELECTRIC MAGENTA: #FF4FD8
+
+CHAMPAGNE GOLD: #F5D58A
+PLATINUM SILVER: #D9E1EA
+PEARL WHITE: #F5F8FC
+MUTED TEXT: #94A3B8
+
+Do not simply place every colour everywhere.
+
+Create a carefully orchestrated colour system in which
+each colour serves a specific visual purpose.
+
+Emerald must remain Velmora's primary signature colour.
+Cyan should provide futuristic illumination.
+Violet and magenta should provide selective spectral accents.
+Champagne gold should introduce understated luxury.
+Obsidian black should provide depth and sophistication.
+
+The complete interface must feel harmonious rather than chaotic.
+
+==================================================
+2. CREATE A MASTER GRADIENT COLLECTION
+==================================================
+
+Develop reusable CSS custom properties for premium gradients.
+
+Include:
+
+1. Signature emerald-to-cyan gradient.
+2. Obsidian-to-midnight atmospheric gradient.
+3. Emerald-to-neon-lime energy gradient.
+4. Electric-blue-to-cosmic-violet gradient.
+5. Cyan-to-blue-to-violet holographic gradient.
+6. Champagne-gold luxury gradient.
+7. Pearl-white iridescent gradient.
+8. Aurora-green-to-sapphire gradient.
+9. Magenta-to-violet cosmic gradient.
+10. Graphite-to-platinum premium gradient.
+11. Emerald spectral border gradient.
+12. Multi-colour promotional gradient.
+
+Create reusable variables such as:
+
+--vm-gradient-brand
+--vm-gradient-aurora
+--vm-gradient-holographic
+--vm-gradient-luxury
+--vm-gradient-energy
+--vm-gradient-cosmic
+--vm-gradient-pearl
+--vm-gradient-product
+--vm-gradient-border
+--vm-gradient-glow
+
+Use these gradients strategically across the website.
+
+Avoid applying multiple competing gradients to the same element.
+
+==================================================
+3. PREMIUM BACKGROUND ARCHITECTURE
+==================================================
+
+Transform the website background into a sophisticated
+multi-layered visual environment.
+
+Use deep obsidian foundations with carefully controlled
+radial gradients, subtle emerald illumination, distant
+cyan light, and occasional violet atmospheric accents.
+
+Create visual depth using CSS gradients and appropriate
+background layering.
+
+The result should resemble a premium futuristic interface
+rather than a flat black website.
+
+Use subtle lighting behind selected sections.
+
+Create atmospheric depth without reducing text readability.
+
+Avoid excessive blur filters, expensive full-screen effects,
+and unnecessary animations.
+
+==================================================
+4. REVOLUTIONARY HERO SECTION
+==================================================
+
+Make the Velmora hero section visually extraordinary.
+
+Use an elegant dark foundation with emerald and cyan
+illumination.
+
+Create beautiful headline treatments with selective
+gradient text.
+
+Use a sophisticated primary call-to-action with an
+emerald-to-cyan gradient.
+
+Give secondary buttons refined transparent surfaces
+and elegant borders.
+
+Introduce subtle atmospheric light effects.
+
+Make the hero look like the entrance to a premium
+international technology-driven marketplace.
+
+Keep the headline readable and the shopping destination clear.
+
+Preserve the existing HTML structure wherever possible.
+
+==================================================
+5. PREMIUM PRODUCT CARD TRANSFORMATION
+==================================================
+
+Transform all existing product cards into elegant,
+high-end digital storefront components.
+
+Use:
+
+- Refined graphite and obsidian surfaces.
+- Subtle borders.
+- Natural product image presentation.
+- Elegant hover transitions.
+- Restrained emerald highlights.
+- Carefully selected champagne accents.
+- Beautiful price typography.
+- Clear product titles.
+- Refined sale badges.
+- Premium featured-product treatments.
+- Sophisticated add-to-cart buttons.
+- Consistent spacing and alignment.
+
+Introduce subtle spectral reflections or border transitions
+when a user hovers over a product card.
+
+Do not cover product images with distracting effects.
+
+Do not make every product card glow continuously.
+
+Ensure product names, prices, ratings, and buttons remain
+easy to read.
+
+Preserve existing product functionality and selectors.
+
+If a product title needs truncation, use a correct and
+browser-compatible CSS solution.
+
+==================================================
+6. FUTURISTIC NAVIGATION
+==================================================
+
+Transform the existing navigation into a premium interface.
+
+Use a sophisticated dark surface with carefully controlled
+borders and subtle lighting.
+
+Create distinctive active-navigation states using emerald
+indicators or another accessible visual treatment.
+
+Improve hover transitions.
+
+Style existing search bars, navigation links, dropdowns,
+cart indicators, notification badges, and menu buttons.
+
+Keep the navigation clean, responsive, and easy to use.
+
+Avoid overwhelming the user with neon effects.
+
+==================================================
+7. EXCEPTIONAL BUTTON SYSTEM
+==================================================
+
+Create a complete, consistent button colour hierarchy.
+
+PRIMARY BUTTON:
+Emerald-to-cyan gradient with readable text.
+
+SECONDARY BUTTON:
+Graphite background with a refined border.
+
+LUXURY BUTTON:
+Dark background with restrained champagne accents.
+
+GHOST BUTTON:
+Transparent background with elegant hover feedback.
+
+SUCCESS BUTTON:
+Accessible green treatment.
+
+DANGER BUTTON:
+Refined red treatment.
+
+DISABLED BUTTON:
+Muted colours with clearly visible disabled styling.
+
+Implement appropriate default, hover, active, focus-visible,
+and disabled states.
+
+Use smooth transitions without excessive glowing shadows.
+
+Ensure button text maintains sufficient contrast.
+
+==================================================
+8. HOLOGRAPHIC AND SPECTRAL EFFECTS
+==================================================
+
+Introduce carefully controlled futuristic effects, including:
+
+- Slow-moving aurora backgrounds.
+- Subtle holographic borders.
+- Elegant gradient reflections.
+- Premium emerald button illumination.
+- Cyan focus indicators.
+- Refined spectral highlights.
+- Subtle animated gradients.
+- Beautiful promotional banner treatments.
+- Premium collection badges.
+- Restrained iridescent surfaces.
+
+Use CSS pseudo-elements where appropriate.
+
+Ensure pseudo-elements never block clicks or interfere
+with existing interactive components.
+
+Use pointer-events: none where appropriate.
+
+Keep effects lightweight and avoid unnecessary repainting.
+
+Respect the prefers-reduced-motion media query.
+
+==================================================
+9. COMPLETE SEMANTIC DESIGN TOKEN SYSTEM
+==================================================
+
+Create or improve the following CSS variables:
+
+Backgrounds:
+--vm-bg
+--vm-bg-elevated
+--vm-bg-overlay
+
+Text:
+--vm-text
+--vm-text-secondary
+--vm-text-muted
+--vm-text-inverse
+
+Brand:
+--vm-brand
+--vm-brand-hover
+--vm-brand-active
+
+Borders:
+--vm-border
+--vm-border-strong
+--vm-border-focus
+
+Feedback:
+--vm-success
+--vm-warning
+--vm-danger
+--vm-info
+
+Components:
+--vm-card-bg
+--vm-input-bg
+--vm-button-primary-bg
+--vm-button-secondary-bg
+--vm-navigation-bg
+--vm-modal-bg
+--vm-badge-bg
+
+Effects:
+--vm-shadow-soft
+--vm-shadow-brand
+--vm-glow-emerald
+--vm-glow-cyan
+
+Reuse existing variables when they already serve the same
+purpose.
+
+Do not create conflicting or redundant design tokens.
+
+Maintain consistent colour relationships throughout the site.
+
+==================================================
+10. ADVANCED FORM AND INPUT STYLING
+==================================================
+
+Transform existing form fields, search inputs, login forms,
+registration forms, filters, and dropdowns.
+
+Use refined dark surfaces, visible borders, accessible text,
+and elegant emerald focus indicators.
+
+Provide clear visual states for:
+
+- Default.
+- Hover.
+- Focus.
+- Valid input.
+- Invalid input.
+- Disabled.
+- Selected.
+- Loading.
+
+Do not use colour alone to communicate validation status.
+
+Preserve existing form functionality and JavaScript behaviour.
+
+==================================================
+11. PREMIUM LIGHT MODE
+==================================================
+
+If Velmora already supports light mode, improve it.
+
+Use pearl white, cool ivory, platinum, graphite typography,
+emerald accents, and restrained iridescent highlights.
+
+Light mode must feel like an intentionally designed
+premium theme.
+
+Do not simply invert the dark theme.
+
+Preserve the existing theme-switching functionality.
+
+Do not introduce a second, conflicting theme system.
+
+==================================================
+12. RESPONSIVE DESIGN
+==================================================
+
+Ensure the entire colour transformation works beautifully
+on mobile phones, tablets, laptops, desktop monitors,
+and wide-screen displays.
+
+Preserve existing responsive breakpoints.
+
+Prevent horizontal overflow.
+
+Ensure menus, product cards, buttons, forms, and modals
+remain readable and accessible on smaller screens.
+
+Reduce expensive visual effects where appropriate.
+
+Make the mobile experience feel just as premium as desktop.
+
+==================================================
+13. ACCESSIBILITY REQUIREMENTS
+==================================================
+
+Prioritise readable text and clear interactive states.
+
+Target WCAG contrast ratios of:
+
+4.5:1 for normal text.
+3:1 for large text.
+3:1 for relevant graphical controls and boundaries.
+
+Ensure gradient text and gradient backgrounds maintain
+sufficient contrast.
+
+Provide visible keyboard focus indicators.
+
+Support reduced-motion preferences.
+
+Ensure disabled, selected, success, warning, and error states
+remain understandable.
+
+Do not sacrifice usability for visual spectacle.
+
+==================================================
+14. STRICT PROJECT COMPATIBILITY
+==================================================
+
+Before editing:
+
+1. Inspect the existing project files.
+2. Read the existing CSS architecture.
+3. Inspect HTML classes and component structure.
+4. Inspect JavaScript dependencies.
+5. Identify existing colour variables.
+6. Identify duplicate selectors.
+7. Check stylesheet loading.
+8. Identify existing responsive breakpoints.
+9. Preserve all existing functionality.
+10. Determine the safest implementation strategy.
+
+Do not blindly replace my entire stylesheet.
+
+Do not delete working components.
+
+Do not invent selectors without inspecting the project.
+
+Do not break existing product layouts or JavaScript interactions.
+
+Do not introduce unnecessary frameworks or dependencies.
+
+Do not require Node.js or a build process for this
+CSS-only transformation.
+
+Use standard browser-compatible CSS.
+
+If the CSS is large, make changes systematically in manageable
+sections rather than producing an unmaintainable stylesheet.
+
+Preserve existing class names and IDs wherever possible.
+
+If a selector must change, update all affected references.
+
+==================================================
+15. IMPLEMENTATION AND QUALITY ASSURANCE
+==================================================
+
+Do not merely explain what should be changed.
+
+Actually implement the transformation in the existing project
+when your available editing capabilities permit it.
+
+After making changes:
+
+- Check for CSS syntax errors.
+- Check for invalid gradient declarations.
+- Check for duplicate and conflicting selectors.
+- Check custom-property definitions.
+- Check responsive behaviour.
+- Check text contrast.
+- Check pseudo-element positioning.
+- Check hover and focus states.
+- Check existing application functionality.
+- Check stylesheet loading.
+- Check for unintended layout changes.
+
+If you cannot directly modify a file, provide the complete
+replacement code for the relevant section and tell me
+exactly where it belongs.
+
+Do not claim that browser testing has been completed unless
+you actually tested the website.
+
+==================================================
+16. THE FINAL VELMORA EXPERIENCE
+==================================================
+
+The final website must communicate:
+
+LUXURY.
+INNOVATION.
+TRUST.
+EXCLUSIVITY.
+CREATIVITY.
+TECHNOLOGICAL SOPHISTICATION.
+GLOBAL AMBITION.
+
+Make Velmora visually distinctive and immediately memorable.
+
+Use the entire visible colour spectrum as an artistic resource,
+but preserve a coherent brand identity.
+
+The website should feel like a premium global marketplace
+from the future.
+
+Its colours should complement its products, not compete
+with them.
+
+Every section must feel intentional.
+
+Every button must feel polished.
+
+Every product card must feel premium.
+
+Every interaction must feel responsive.
+
+Every colour must have a purpose.
+
+The final result must be beautiful, maintainable,
+accessible, responsive, and compatible with the existing
+Velmora project.
+
+BEGIN BY INSPECTING MY PROJECT, THEN IMPLEMENT THE
+VELMORA INFINITE AURORA COLOUR TRANSFORMATION.
+
+DO NOT STOP AT A DESIGN DESCRIPTION.
+
+PRODUCE THE ACTUAL IMPLEMENTATION.

@@ -1,0 +1,349 @@
+PROJECT: VELMORA
+MISSION: COMPLETE UI/UX TRANSFORMATION AND PLATFORM-WIDE DESIGN REORGANIZATION
+
+Act as a world-class senior UI/UX designer, frontend architect, design systems engineer, accessibility specialist, and full-stack developer.
+
+Transform my EXISTING VELMORA PROJECT into an exceptionally polished, futuristic, premium, globally scalable e-commerce and social-commerce platform. This is a comprehensive redesign of the entire interface, not just a homepage color change.
+
+The finished platform should combine a premium global marketplace, social shopping, live commerce, and a futuristic technology brand.
+
+Brand: VELMORA
+Positioning: "THE FUTURE OF GLOBAL COMMERCE."
+Core message: "Discover products. Explore brands. Shop without borders."
+
+==================================================
+1. PROJECT INSPECTION AND PRESERVATION
+==================================================
+
+Before modifying anything, inspect the project and identify its framework, routes, components, styles, scripts, dependencies, Supabase client and authentication, APIs, customer/vendor accounts, Marketplace, Reels, Live Shopping, vendor search/storefronts, cart, checkout, products, inventory, orders, tracking, payment integrations, responsive layouts, and loading/error states.
+
+Rules:
+1. Do not delete the project or recreate it from scratch.
+2. Do not replace working pages with static mockups.
+3. Preserve working backend integrations and business logic.
+4. Do not break Supabase authentication or session persistence.
+5. Do not replace real data with invented demonstration data.
+6. Do not create duplicate routes, conflicting components, or a second cart system.
+7. Avoid unnecessary dependencies and framework changes.
+8. Do not require Node.js installation changes or unnecessary terminal commands as part of this task.
+9. Do not assume an API endpoint, database table, payment provider, or feature exists without inspecting the project.
+10. Reuse existing functionality and project conventions wherever possible.
+11. Never expose Supabase service-role keys, private API credentials, or secrets in frontend code.
+12. Never disable authentication, authorization, or security protections to make a feature appear functional.
+13. If an integration is missing, explain the dependency instead of pretending the feature works.
+14. Inspect first, create a safe plan, then implement the redesign in stages. Do not stop after writing a plan.
+
+==================================================
+2. VISUAL IDENTITY
+==================================================
+
+Use a coherent premium futuristic visual identity.
+
+Starting color tokens:
+- Obsidian background: #080B0A
+- Secondary background: #0D1210
+- Elevated surface: #131A16
+- Alternative surface: #19221D
+- Primary emerald: #00D68F
+- Deep emerald: #008F65
+- Electric blue: #3B82F6
+- White: #F7FAF8
+- Secondary text: #A7B3AC
+- Muted text: #76847B
+- Borders: #26342C
+
+Use obsidian as the foundation, emerald for brand actions and active states, blue for selected interactive/live/tracking states, and white/gray for readable text. Use restrained gradients, glass effects, shadows, and borders. Avoid excessive neon, blur, glowing outlines, and distracting animation. Keep product imagery and shopping tasks central. The interface must feel like premium commerce, not a gaming dashboard or generic admin template.
+
+==================================================
+3. REUSABLE DESIGN SYSTEM
+==================================================
+
+Create or improve shared design tokens and reusable components for colors, typography, spacing, radii, shadows, page widths, grids, buttons, inputs, search fields, product/vendor/video cards, navigation, dialogs, dropdowns, notifications, loading indicators, skeletons, empty/error states, pagination, filters, badges, and responsive breakpoints.
+
+Extend existing CSS variables if present. If Tailwind is already configured, use the existing setup; if not, do not assume it is available or replace the styling system just for this redesign. Keep pages visually consistent while allowing each page to use a layout suited to its purpose.
+
+==================================================
+4. GLOBAL NAVIGATION
+==================================================
+
+DESKTOP: provide the Velmora wordmark and links to Home, Marketplace, Reels, Live Shopping, Explore Stores, and Categories where routes/features exist. Include global search, country/currency selection where supported, notifications, wishlist, cart, and account access. Keep the header uncluttered and show active states.
+
+MOBILE: create a compact header and responsive, touch-friendly navigation. Possible destinations include Home, Explore, Reels, Live, and Account. Put secondary destinations in clear menus. Respect safe areas and ensure bottom navigation never covers page content or shopping controls.
+
+Global search should connect to actual supported product, vendor, store, and content search. Do not create fake functionality.
+
+==================================================
+5. HOMEPAGE
+==================================================
+
+Create a premium shopping discovery homepage with:
+A. Global header.
+B. Hero headline: "THE WORLD, WITHIN YOUR REACH."
+C. Supporting copy: "Discover products. Explore brands. Shop without borders."
+D. Primary action: "Explore Marketplace"; secondary action: "Discover Live Shopping".
+E. Actual category cards.
+F. Trending products from real data.
+G. Popular stores linked to their actual storefronts.
+H. Published shopping Reels.
+I. Available live sessions or scheduled broadcasts if data exists.
+J. Personalized discoveries only if supported by real logic/data.
+K. New arrivals from the catalog.
+L. Accurate trust, delivery, return, payment, and support information.
+M. Footer with relevant navigation, vendor resources, support, legal links, and available social links.
+
+Use premium imagery and subtle emerald/blue gradients. Do not let the hero push products too far down the page. Never invent certifications, customer counts, ratings, discounts, guarantees, or delivery promises. Use a polished empty state or omit a section if data is unavailable.
+
+==================================================
+6. MARKETPLACE AND PRODUCT CARDS
+==================================================
+
+Build a premium responsive product discovery page with search, categories, sorting, price filters, vendor filters, rating filters only when review data exists, availability and shipping-region filters where supported, grid/list options where appropriate, pagination/progressive loading, and clear loading/error states.
+
+Product cards should support product image, title, current price, genuine previous price/discount where applicable, vendor name, real rating/review count where available, stock/availability, wishlist, optional quick view, and product-detail navigation. Keep image ratios consistent, prevent title overflow, and ensure responsive layouts. Do not fabricate prices, ratings, discounts, or stock.
+
+==================================================
+7. PRODUCT DETAIL PAGE
+==================================================
+
+Create a premium responsive product page with image gallery, title, price, genuine discount, vendor, variants, size/color selectors when relevant, quantity, stock status, shipping estimates where supported, description, specifications, reviews, return information, wishlist, Add to Cart, and Buy Now where supported.
+
+Validate required variants and stock. Preserve product IDs, selected variants, quantities, and prices in cart actions. Reuse existing cart and inventory logic.
+
+==================================================
+8. REELS
+==================================================
+
+Treat Reels as a core shopping destination.
+
+Desktop: prominent vertical video with a supporting information panel.
+Mobile: immersive vertical video with touch-friendly controls.
+
+Each reel may show the published video, vendor profile/name, follow, like, comments, share, product tags, price, Shop This Product, and vendor-store link.
+
+Use the existing API/data source and show only real published reels. Use lazy loading, poster images, sensible playback behavior, and respect autoplay restrictions. Stop inactive videos where appropriate. Provide accessible controls and captions when available. Handle loading, empty, unavailable, and error states. Persist likes/follows/comments through the backend where supported. Require sign-in for account-dependent actions. Keep product shopping inside Velmora where possible.
+
+==================================================
+9. LIVE SHOPPING
+==================================================
+
+Create a dedicated Live Shopping page with current streams, upcoming broadcasts, followed vendors' broadcasts when available, recommendations where supported, vendor cards, and scheduled stream details.
+
+Cards may show thumbnail, vendor, title, live status, viewer count when real, featured products, and Join action.
+
+The live viewer should have a large video area, product panel, chat, questions, and interactions only where the actual streaming setup supports them. Vendors may schedule/manage streams only if supported by existing permissions and architecture. Do not fabricate live status or viewer counts, and do not present static video as a real livestream. If streaming is not configured, show a clear unavailable/upcoming state.
+
+==================================================
+10. VENDOR STOREFRONTS
+==================================================
+
+Every vendor should have a distinctive shareable storefront using the project's existing route structure. Example only: /store/vendor-slug.
+
+Where supported, include banner, logo, store name/description, verification status, follow action, genuine ratings, product catalog, store-specific search, categories, store Reels, live broadcasts, shipping/return information, and messaging/contact options.
+
+Resolve stores using vendor IDs or reliable identifiers, not display names alone. Ensure products belong to the correct vendor. A product may appear in both global Marketplace and the vendor storefront without duplicating its record.
+
+==================================================
+11. VENDOR SEARCH
+==================================================
+
+Create vendor discovery by store name, category, products, and location/service region when available. Filters for verified status and ratings require real data.
+
+Results may show logo, name, description, genuine rating, categories, follow action, and Visit Store. Every result must open the correct real storefront. Integrate with global search where appropriate. Show helpful empty states and never invent vendors.
+
+==================================================
+12. CUSTOMER DASHBOARD
+==================================================
+
+Make the customer account a premium, cohesive control center.
+
+Desktop: clear sidebar, page heading, and main content.
+Mobile: responsive accessible navigation and touch-friendly controls.
+
+Sections, when supported:
+1. Overview.
+2. My Orders.
+3. Track Orders.
+4. My Cart.
+5. Wishlist.
+6. Marketplace.
+7. Reels.
+8. Live Shopping.
+9. Followed Stores.
+10. Vendor Search.
+11. Messages.
+12. Notifications.
+13. Reviews.
+14. Saved Addresses.
+15. Payment methods/payment history where supported.
+16. Account Settings.
+17. Privacy and Security.
+
+Overview can show recent orders, order statuses, wishlist items, followed stores, relevant recommendations, activity, and notifications. Use real user data; never hardcode fictional orders or statistics.
+
+CRITICAL: Marketplace, Reels, Live Shopping, Track Orders, and Vendor Search must be accessible from the customer experience and open the actual existing pages/routes. Do not make duplicate disconnected pages. Preserve authenticated sessions and, where supported, navigation context and selections.
+
+==================================================
+13. SUPABASE AUTHENTICATION AND SECURITY
+==================================================
+
+Preserve and inspect the current Supabase setup before changing it. Ensure configured sign-up/login/logout, session persistence, authenticated-page handling, loading states, no redirect loops, clear auth errors, password recovery if configured, phone auth only if configured, and OAuth only if configured.
+
+Use branded in-app authentication pages where the existing architecture supports them; do not send users to a Supabase project website for ordinary navigation unless the configured auth flow requires it.
+
+Never expose secrets. Verify authorization and row-level security for customer data. Users must not access other users' private orders, addresses, or account details by manipulating frontend requests. Do not rely on frontend role checks alone for privileged actions.
+
+==================================================
+14. ORDER TRACKING
+==================================================
+
+Create a polished tracking view with order reference, product summary, vendor, date, payment/fulfillment/shipping status, delivery estimate when supported, tracking number and carrier when available, status timeline, latest update, and timestamp.
+
+Possible timeline: Order Placed → Payment Confirmed → Preparing Order → Dispatched → In Transit → Out for Delivery → Delivered.
+
+Show only applicable, verified statuses. Never mark an order delivered without confirmation or invent a package location. Use authorized logistics data. If only periodic updates exist, show the latest update and time. If tracking is unavailable, explain that clearly.
+
+==================================================
+15. CART AND CHECKOUT
+==================================================
+
+Cart should show images, products, vendors, selected variants, quantities, unit/line prices, shipping info where available, update/remove controls, subtotal, calculated taxes/fees/shipping, final total, Continue Shopping, and Checkout.
+
+Checkout should clearly guide the customer through information, address, shipping, order review, payment, and confirmation. Guest checkout is allowed only if the existing architecture/business rules support it. Preserve cart contents appropriately.
+
+Validate prices, stock, shipping, taxes, and totals on the trusted backend; never trust browser-submitted prices. Use the configured payment provider. Do not directly collect/store raw card details unless an explicitly compliant architecture supports it. Never mark an order paid solely because the frontend reports success.
+
+==================================================
+16. NOTIFICATIONS, MESSAGING, WISHLIST
+==================================================
+
+Notifications: order, shipment, vendor message, followed-store activity, live broadcast, and security events where supported; read/unread states where available.
+
+Messaging: clean conversation list and thread view, with permissions enforced. Preserve real-time messaging if configured. Do not invent conversations.
+
+Wishlist: attractive saved-product cards, remove/navigation actions, accurate availability/prices, and backend persistence. Explain when a saved product is unavailable.
+
+==================================================
+17. VENDOR DASHBOARD
+==================================================
+
+If present, redesign the vendor dashboard for Overview, Products, Inventory, Orders, Store Customization, Store Links, Reels, Live Shopping, Messages, Reviews, Analytics, Payouts, and Settings as supported.
+
+Show only real metrics. Enforce vendor permissions on the backend so vendors cannot access another vendor's orders, payouts, or private data. Keep customer and vendor experiences distinct.
+
+==================================================
+18. GLOBAL COMMERCE
+==================================================
+
+Support country/currency selection, correct currency formatting, regional shipping, localized dates/numbers, multiple languages when implemented, international payment options, and tax/customs information where applicable.
+
+Displaying a currency is not the same as processing a payment in it. Do not claim universal shipping or payment availability unless the real configuration supports it. Do not hardcode the entire experience for Nigeria; Velmora is intended for global commerce.
+
+==================================================
+19. INTERACTIONS AND POLISH
+==================================================
+
+Add restrained hover/focus states, navigation transitions, product-card feedback, wishlist feedback, cart confirmation, skeleton screens, toasts, dropdown/modal transitions, and active navigation indicators where appropriate. Respect reduced-motion preferences. Avoid excessive or slow animations. Do not disguise slow API calls with animation. Optimistic updates must include safe error recovery. Every control must have a meaningful outcome.
+
+==================================================
+20. RESPONSIVE DESIGN
+==================================================
+
+Support phones, tablets, laptops, desktops, and wide screens. Check navigation overflow, horizontal scrolling, product grids, video ratios, sidebars, dialogs, search, forms, cart, checkout, sticky navigation, footer, and keyboard access. Use fluid layouts and sensible breakpoints; do not simply shrink desktop layouts to fit mobile.
+
+==================================================
+21. ACCESSIBILITY AND PERFORMANCE
+==================================================
+
+Use semantic HTML, keyboard navigation, visible focus, accessible labels, sufficient contrast, useful alt text, accessible validation, reduced-motion support, and screen-reader-friendly status updates.
+
+Improve performance with optimized images, lazy loading, efficient rendering, few dependencies, no duplicate API requests, efficient video loading, sensible caching, and pagination/progressive loading. Do not sacrifice performance for decoration.
+
+==================================================
+22. LOADING, EMPTY, AND ERROR STATES
+==================================================
+
+Major data-driven pages must handle loading, empty data, network failure, authentication failure, expired sessions, permission errors, missing products/stores, unavailable reels, empty search results, checkout errors, payment failures, and unavailable tracking.
+
+Use polished states with clear next steps and retry actions where appropriate. Never leave blank pages or endless spinners, and do not expose sensitive internal error details.
+
+==================================================
+23. IMPLEMENTATION STAGES
+==================================================
+
+Stage 1: Inspect architecture, routes, components, integrations, and styles.
+Stage 2: Establish design tokens and shared components.
+Stage 3: Redesign navigation, homepage, and marketplace.
+Stage 4: Redesign product details, vendor stores/search, and cards.
+Stage 5: Redesign Reels and Live Shopping.
+Stage 6: Redesign customer dashboard and account pages.
+Stage 7: Redesign tracking, cart, checkout, notifications, and messaging.
+Stage 8: Redesign vendor dashboard where present.
+Stage 9: Finish responsive behavior, accessibility, and loading/error states.
+Stage 10: Check integrations, routes, console errors, broken links, and regressions.
+
+Adjust order if architecture requires it. Inspect affected files after each stage. Do not stop at the homepage, leave unrelated styles on other pages, or create unnecessary duplicate files. Improve existing components where possible. Explain breaking database migration needs and avoid destructive changes.
+
+==================================================
+24. QUALITY ASSURANCE
+==================================================
+
+Verify as much as the environment permits:
+- Existing routes and internal navigation.
+- Responsive layouts.
+- Supabase initialization/auth/session persistence.
+- Marketplace data and product-detail navigation.
+- Vendor routing/search.
+- Reels loading.
+- Live-shopping states.
+- Customer dashboard.
+- Wishlist/cart.
+- Checkout and order tracking.
+- Loading/error states.
+- Console errors, broken images, missing stylesheets, duplicate event listeners, CSS conflicts, and accessibility.
+
+Do not claim a test passed unless it was actually run. Report any environment limitations or existing blockers.
+
+==================================================
+25. FINAL ACCEPTANCE CRITERIA
+==================================================
+
+1. The entire application follows one coherent Velmora design system.
+2. Homepage communicates the platform's purpose and looks premium.
+3. Marketplace supports polished product discovery.
+4. Product cards/details use correct data.
+5. Reels has a responsive shopping-video interface.
+6. Live Shopping is real or clearly marked unavailable.
+7. Vendor search leads to correct stores.
+8. Storefronts use correct vendor data.
+9. Customer dashboard connects the major shopping destinations.
+10. Supabase auth/session handling remains intact.
+11. Cart/checkout are preserved and improved.
+12. Tracking accurately reflects available shipment data.
+13. Customer and vendor interfaces remain distinct.
+14. Mobile, tablet, and desktop layouts work.
+15. Loading/empty/error states are consistent.
+16. No fake data is presented as real.
+17. No secrets are exposed.
+18. Working integrations are not unnecessarily replaced.
+19. No broken/duplicate navigation routes are introduced.
+20. The application remains maintainable.
+
+==================================================
+FINAL INSTRUCTION
+==================================================
+
+Inspect the existing codebase, determine which features are implemented and which are incomplete, and then make actual code changes to reorganize and redesign the entire interface. Prioritize consistency, real functionality, data integrity, accessibility, responsiveness, and preserving working integrations.
+
+Do not rebuild from scratch, replace working functionality with static demos, or stop after the homepage. Complete as much as the existing project and environment permit.
+
+At the end, report:
+1. Pages/components redesigned.
+2. Design-system improvements.
+3. Files created/modified.
+4. Integrations preserved.
+5. Features successfully connected.
+6. Tests actually performed and results.
+7. Remaining blockers/missing integrations.
+8. Recommended next steps.
+
+THE FINAL RESULT SHOULD FEEL LIKE VELMORA HAS BEEN DESIGNED AS ONE COHESIVE, PREMIUM, FUTURISTIC GLOBAL COMMERCE PLATFORM.

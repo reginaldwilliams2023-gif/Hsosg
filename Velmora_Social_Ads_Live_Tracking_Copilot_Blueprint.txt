@@ -1,0 +1,491 @@
+VELMORA SOCIAL COMMERCE, ADVERTISING & LIVE DELIVERY TRACKING
+Implementation Blueprint and GitHub Copilot Project Prompt
+Version 1.0
+
+PROJECT VISION
+Extend Velmora into a global multi-vendor marketplace combining:
+1. Vendor advertising and lead-generation tools.
+2. A social-commerce experience with shoppable short-form videos (Reels).
+3. Trending and best-selling product discovery.
+4. Delivery tracking with real-time location where supported by the delivery source.
+
+IMPORTANT: This document is a product and implementation specification, not proof that any API, provider, or feature is already configured. Inspect the existing codebase before implementation. Preserve working features and the current Velmora brand/design.
+
+============================================================
+PART 1 — NON-NEGOTIABLE COPILOT INSTRUCTIONS
+============================================================
+
+Before changing files:
+- Inspect the complete existing project structure and identify the framework, language, build process, current routes, backend, database, authentication, tests, and deployment assumptions.
+- Summarize findings and propose a phased plan.
+- Do not replace the project with a template or rewrite functioning pages unnecessarily.
+- Do not assume Node.js or any particular framework is installed.
+- Do not make major changes, migrations, or destructive operations before explaining them.
+- Implement one coherent phase at a time and report files changed, setup steps, assumptions, and tests.
+- Avoid unnecessary terminal commands. Prefer the project's existing workflow and explain any unavoidable command in beginner-friendly language.
+- Use environment variables for secrets. Never put secret API keys in browser JavaScript, source control, public configuration, or client-visible bundles.
+- Do not invent API credentials or pretend a provider integration works without testing it.
+- Use test/sandbox mode before live payments.
+- Use mock data only when clearly labelled as demo data; do not present mock locations, purchases, campaign results, or delivery statuses as real.
+- Keep existing design, branding, responsive behavior, and functionality unless a change is explicitly required.
+- Build accessible, responsive interfaces with loading, empty, error, and success states.
+- Add input validation, authorization, rate limits where appropriate, logging that avoids secrets/PII, and automated tests.
+- Do not deploy or enable live charges without explicit authorization and configuration.
+
+============================================================
+PART 2 — FEATURE A: VELMORA ADS
+============================================================
+
+GOAL
+Allow eligible vendors to promote products, videos, and storefronts to gain qualified visibility and measure campaign performance.
+
+A. Advertising formats
+Initial release:
+- Sponsored product placements in relevant search/category results.
+- Sponsored Reels within the social feed.
+- Store promotions, where supported by the design.
+
+Future options:
+- Homepage/banner placements.
+- Geographic campaigns using coarse, user-selected or otherwise lawfully obtained regions.
+- Time-limited promotion campaigns.
+- Retargeting only where lawful, consented, and privacy-safe.
+
+All paid placements must be clearly labelled “Sponsored” or “Ad”. Paid placement must not be falsely represented as an organic ranking or a guaranteed sale.
+
+B. Vendor campaign workflow
+- Vendor opens Advertising Centre.
+- Selects an eligible product, Reel, or store.
+- Enters campaign name, objective, format, budget, schedule, target category/region if supported, and bidding/pricing option.
+- Reviews estimated placement details and terms.
+- Submits for moderation/eligibility checks.
+- Funds or pays for the campaign through an approved payment flow.
+- Campaign becomes eligible only after required approval and confirmed funding.
+- Vendor can pause, resume, edit eligible settings, or end the campaign.
+- Campaign status should include draft, pending review, rejected, scheduled, active, paused, exhausted, completed, and cancelled as appropriate.
+
+C. Pricing models
+Design the data model to support:
+- Cost per click (CPC).
+- Fixed-price placement.
+- Cost per thousand impressions (CPM) as a later option.
+- Cost per acquisition (CPA) only after attribution, fraud controls, and commercial terms are well-defined.
+
+Start with CPC and/or fixed-price campaigns unless the current business requirements specify otherwise. Do not charge for a click or impression until it passes server-side validation and the campaign billing rules.
+
+D. Vendor analytics
+Display actual, clearly defined metrics:
+- Spend and remaining budget.
+- Impressions.
+- Valid clicks.
+- Product detail visits.
+- Add-to-cart events.
+- Attributed orders and revenue, with the attribution window/rules visible.
+- Conversion rate and return on ad spend (ROAS) where the data supports reliable calculation.
+- Performance by campaign, placement, product, and date range.
+
+Never fabricate results. Demo figures must be labelled as sample data. Define deduplication and event validity. Use verified order/payment data for attributed sales, not client-submitted claims alone.
+
+E. Advertising safety and integrity
+- Validate campaign ownership and eligible product/store ownership on the server.
+- Prevent vendors from editing or advertising another vendor's items.
+- Set campaign budget and spending limits.
+- Use idempotent event processing and click/impression fraud controls.
+- Prevent self-click inflation and obvious automated traffic where feasible.
+- Moderate prohibited, misleading, unsafe, or policy-violating ads.
+- Maintain an auditable billing ledger and campaign change history.
+- Clearly disclose paid placements.
+- Do not use sensitive personal attributes for ad targeting.
+- Respect consent, privacy choices, data retention rules, and applicable laws.
+- Do not guarantee leads, conversions, or sales.
+
+F. Revenue and billing
+- Support campaign invoices/receipts and transparent billing history.
+- Keep advertising charges separate from marketplace commissions in accounting records.
+- Do not mark a campaign funded based only on a frontend success message.
+- Verify payment with the provider/backend and process payment webhooks securely.
+- Design refunds, disputes, taxes, and vendor account balances explicitly before launch.
+
+============================================================
+PART 3 — FEATURE B: VELMORA SOCIAL & SHOPPABLE REELS
+============================================================
+
+GOAL
+Let people discover products through short-form video, follow stores, interact with content, and buy products directly from the discovery experience.
+
+A. Reels feed
+- Responsive vertical video feed, optimized for mobile and desktop.
+- Video playback controls, pause/mute, captions where available, and accessible controls.
+- Load video efficiently; avoid downloading every feed video at once.
+- Use pagination or cursor-based feed loading.
+- Show vendor/store identity, caption, product tags, and current product availability.
+- Clearly label sponsored content.
+- Handle upload processing, unavailable media, deleted content, and network errors.
+- Respect reduced-motion preferences and accessibility requirements.
+
+B. Shoppable video
+- Vendors can upload eligible product videos.
+- Vendor can tag one or more products they own or are authorized to promote.
+- Product tag opens a product detail panel or page.
+- Always retrieve current price, currency, stock, variant, and seller data from the authoritative product service.
+- Do not trust stale prices or stock details embedded in the video.
+- Add-to-cart uses the same secure cart and checkout system as ordinary product pages.
+- If an item is unavailable, show that status and prevent invalid checkout.
+- Track product clicks and add-to-cart events with deduplication and privacy-conscious analytics.
+
+C. Social interactions
+Plan a safe, scalable data model and API for:
+- Follow/unfollow vendors.
+- Like/unlike videos.
+- Comments and replies.
+- Share links.
+- Save/bookmark products and videos.
+- Vendor stories as a later enhancement.
+- Product questions and answers.
+- Verified-purchaser reviews linked to eligible completed orders.
+- Notifications for followed vendors and relevant activity.
+- Creator/affiliate recommendations and commissions as a later phase, with clear disclosure.
+
+D. Moderation and user safety
+- Report content, products, comments, or accounts.
+- Block or mute accounts where appropriate.
+- Rate-limit posting and commenting.
+- Spam and abuse detection hooks.
+- Admin moderation queue and audit history.
+- Enforce upload size, file type, duration, and content policy limits.
+- Prevent unauthorized access to private or unlisted content.
+- Do not expose private customer details in public posts.
+- Provide deletion and retention controls consistent with legal obligations.
+
+E. Product discovery sections
+Create distinct sections, such as:
+- Trending Now.
+- Best Sellers.
+- Most Watched.
+- Most Saved.
+- New and Noteworthy.
+- Categories and regional discovery.
+
+Keep rankings semantically accurate:
+- Best Sellers must be based on verified purchase/order data and a defined time window.
+- Trending Now may combine recent verified purchases, growth, legitimate engagement, and freshness; document the ranking rules.
+- Most Watched should use meaningful/qualified views, not just feed impressions.
+- Sponsored content must remain labelled and distinguishable from organic rankings.
+- Avoid allowing simple likes or repeated views to dominate rankings through manipulation.
+
+F. Recommendations and privacy
+Begin with understandable, testable rules (categories, popularity, freshness, availability, and user-selected interests). Introduce machine learning only when there is enough reliable data and operational capacity.
+- Respect privacy choices and applicable consent requirements.
+- Minimize data collection and retention.
+- Do not infer or target sensitive traits.
+- Provide reasonable ways to tune or reset recommendations if supported by the product design.
+
+G. Video infrastructure
+Inspect the current architecture before choosing a provider. A managed video API may help with upload, encoding, adaptive playback, thumbnails, and delivery. Alternatively, implement compatible storage/transcoding infrastructure.
+- Keep provider credentials on the server.
+- Use signed upload/playback URLs where appropriate.
+- Validate upload authorization and file limits.
+- Store metadata and processing status in the database.
+- Do not store large video binaries directly in ordinary relational database rows.
+- Document provider costs, limits, and required configuration.
+- Keep the feature provider-agnostic where practical.
+
+============================================================
+PART 4 — FEATURE C: VELMORA LIVE TRACK DELIVERY
+============================================================
+
+GOAL
+Give customers transparent order and delivery progress, and show live courier location only when an authorized source actually provides it.
+
+A. Customer tracking page
+Display:
+- Order confirmed.
+- Vendor preparing order.
+- Ready for pickup / courier assigned.
+- Picked up.
+- In transit / out for delivery.
+- Delivered.
+- Delivery exception or failed attempt when relevant.
+
+Where supported by the real provider/source, also display:
+- Map with latest courier location.
+- Last location update time.
+- Estimated arrival window.
+- Delivery provider and tracking reference.
+- Appropriate delivery contact options.
+- Proof of delivery, subject to privacy and security rules.
+
+Do not display fabricated GPS positions or fake live tracking. If a provider supports only status updates, present status tracking honestly without a live map.
+
+B. Delivery integration
+Design a provider adapter/interface so Velmora can integrate one provider first and add others later.
+Depending on provider capabilities, support:
+- Serviceability checks and delivery quotes.
+- Booking creation and cancellation where available.
+- Tracking status retrieval.
+- Webhook ingestion.
+- Provider-specific tracking IDs.
+- Live location updates only if available and authorized.
+- Provider errors, timeouts, retries, and reconciliation.
+
+Verify service areas, API documentation, commercial terms, pricing, and live tracking capabilities before selecting a provider. Do not assume a named provider supports a specific country or feature without checking.
+
+C. Courier app or location source
+If Velmora later operates its own courier network:
+- Build a separate authenticated courier experience.
+- Obtain explicit operating-system location permission.
+- Share location only during an active assigned delivery and as disclosed.
+- Stop location collection when no longer necessary.
+- Validate courier-to-delivery assignment server-side.
+- Reject spoofed or implausible updates where feasible.
+- Rate-limit updates and avoid excessive battery/data usage.
+- Protect courier location from unauthorized customers and vendors.
+- Do not expose a courier's personal phone number or unrelated location history.
+
+D. Real-time updates
+Use the existing stack's suitable real-time technology (e.g. WebSockets, server-sent events, or a managed real-time service) only after checking current architecture.
+- Authenticate tracking subscriptions.
+- Authorize users against the specific order/delivery.
+- Ensure one customer cannot track another customer's order.
+- Validate and timestamp every update.
+- Handle stale updates and connection interruptions.
+- Provide polling or refresh fallback if real-time connections fail.
+- Do not let clients directly write trusted delivery status or payment state.
+
+E. Maps and ETA
+Use a legitimate mapping/routing provider with appropriate licensing.
+- Do not calculate route/ETA claims from unsupported assumptions.
+- Show last-updated timestamps and explain that ETAs are estimates.
+- Avoid exposing precise delivery addresses to unauthorized users.
+- Keep API keys restricted according to provider guidance.
+- Confirm usage fees, limits, and supported regions before launch.
+
+F. Delivery integrity
+- Verify provider webhook signatures where available.
+- Make webhook processing idempotent.
+- Preserve an event history for support and audits.
+- Reconcile status with provider data when needed.
+- Do not mark an order delivered solely because a browser says so.
+- Define delivery exceptions, cancellations, returns, and proof-of-delivery policy.
+
+============================================================
+PART 5 — SHARED PLATFORM FOUNDATION
+============================================================
+
+The features depend on reliable shared systems. Inspect what already exists and reuse it rather than duplicating functionality.
+
+Core systems:
+- Secure customer/vendor/admin authentication and role-based access.
+- Product catalog with vendor ownership, variants, inventory, currency and price.
+- Cart and checkout.
+- Order management with authoritative status transitions.
+- Payment integration and server-side verification.
+- Notifications.
+- File/media storage.
+- Audit logs and monitoring.
+- Admin controls and moderation.
+- API input validation and consistent error handling.
+- Rate limiting, secure session handling, and authorization checks.
+- Backups, migrations, and recovery procedures appropriate to the selected stack.
+- Accessibility, responsive design, performance monitoring, and tests.
+
+For a multi-vendor marketplace, enforce tenant/vendor isolation in the backend and database access patterns. Never rely on hiding buttons in the frontend as the only authorization control.
+
+Currency handling:
+- Store each transaction's currency and amount explicitly.
+- Use integer minor units or a precise decimal strategy appropriate to each currency; never use binary floating-point for financial calculations.
+- Record the exchange-rate source and timestamp when conversion is used.
+- Do not imply that every payment provider supports every currency or country.
+- Clearly show the currency that will actually be charged.
+- Treat taxes, refunds, fees, settlement currencies, and rounding as explicit business rules.
+
+Payment security:
+- Keep secret keys server-side.
+- Verify payment status with the payment provider.
+- Verify webhook signatures.
+- Make processing idempotent.
+- Do not store raw card details.
+- Test failed, pending, duplicated, reversed, and successful transactions.
+- Do not enable live payments until business accounts, credentials, provider approval, and operational policies are ready.
+
+============================================================
+PART 6 — SUGGESTED DATA ENTITIES
+============================================================
+
+Adapt these to the existing schema; do not create duplicates if equivalents already exist.
+
+Advertising:
+- AdCampaign
+- AdPlacement
+- AdEvent (impression/click/conversion with deduplication metadata)
+- AdBillingLedger
+- AdModerationDecision
+
+Social and video:
+- VideoPost
+- VideoProductTag
+- Follow
+- VideoLike
+- Comment
+- SavedItem
+- ContentReport
+- VideoProcessingJob
+- Notification
+
+Commerce and analytics:
+- Product
+- Vendor/Store
+- Inventory/Variant
+- Cart/CartItem
+- Order/OrderItem
+- PaymentTransaction
+- AttributedConversion
+- AnalyticsEvent
+
+Delivery:
+- Delivery
+- DeliveryProvider
+- DeliveryTrackingEvent
+- CourierAssignment (if applicable)
+- CourierLocationUpdate (only when justified and permitted)
+- ProofOfDelivery (with restricted access)
+
+Each entity should have suitable IDs, ownership relationships, timestamps, status constraints, indexes, and retention rules. Use transactions and constraints where needed to prevent overselling, duplicate billing, duplicate webhooks, and inconsistent state.
+
+============================================================
+PART 7 — API DESIGN EXPECTATIONS
+============================================================
+
+Inspect existing conventions first. Use consistent endpoint naming, validation, authentication, authorization, pagination, error formats, and versioning where appropriate.
+
+Illustrative endpoint concepts (not mandates; adapt to the current framework):
+- GET /api/products
+- GET /api/products/:id
+- GET /api/reels
+- POST /api/reels
+- POST /api/reels/:id/like
+- POST /api/reels/:id/comments
+- POST /api/stores/:id/follow
+- GET /api/discovery/trending
+- GET /api/discovery/best-sellers
+- POST /api/ads/campaigns
+- GET /api/ads/campaigns/:id/analytics
+- POST /api/ads/campaigns/:id/pause
+- POST /api/deliveries
+- GET /api/orders/:id/tracking
+- POST /api/webhooks/:provider
+
+Never assume these exact routes are correct before reviewing the current app. Protect write endpoints and verify ownership. Public endpoints must not expose private customer/order information.
+
+============================================================
+PART 8 — DEVELOPMENT PHASES
+============================================================
+
+PHASE 0: AUDIT
+- Inspect codebase and report stack, routes, data models, auth, tests, deployment, and existing integrations.
+- Identify missing foundations and risks.
+- Propose implementation sequence and files likely to change.
+- Do not edit files until the audit and plan are presented.
+
+PHASE 1: SHARED FOUNDATION
+- Reuse or establish secure backend/database patterns.
+- Confirm vendor ownership and role-based authorization.
+- Confirm product, inventory, cart, order, and payment state models.
+- Add tests for critical authorization and order flows.
+
+PHASE 2: SOCIAL REELS MVP
+- Implement video metadata and secure upload/processing flow.
+- Build responsive feed and shoppable product tags.
+- Add follows, likes, saves, comments, and moderation/reporting basics.
+- Use real product records; label all seed/demo content.
+- Add loading, empty, error, and accessibility states.
+
+PHASE 3: DISCOVERY
+- Add separate Best Sellers, Trending, and Most Watched logic.
+- Define ranking time windows, minimum thresholds, deduplication, and abuse protection.
+- Add analytics and tests to verify ranking behavior.
+
+PHASE 4: ADVERTISING MVP
+- Implement campaign creation, review, budget, schedule, and pause/end actions.
+- Start with sponsored products and sponsored Reels.
+- Add clear sponsored labels, eligible placement selection, event logging, and vendor analytics.
+- Integrate billing only after secure payment verification and ledger design are tested.
+- Start in test mode and clearly label any sample data.
+
+PHASE 5: DELIVERY STATUS MVP
+- Integrate one verified delivery provider or a clearly labelled mock adapter for development.
+- Implement order tracking timeline and provider webhook handling.
+- Add live GPS map only if a real authorized location source supports it.
+- Add authorization tests preventing cross-customer tracking.
+
+PHASE 6: HARDENING AND LAUNCH READINESS
+- Test security, privacy, load, accessibility, mobile behavior, and failure scenarios.
+- Verify provider limits, prices, coverage, and production credentials.
+- Add monitoring, backups, alerting, operational support procedures, and documentation.
+- Keep live payments and production deployment disabled until explicitly approved.
+
+============================================================
+PART 9 — REQUIRED TESTS AND ACCEPTANCE CRITERIA
+============================================================
+
+Advertising:
+- Vendor cannot advertise another vendor's product.
+- Campaign cannot exceed its budget because of duplicate events.
+- Paused, rejected, exhausted, or expired campaigns do not serve.
+- Sponsored placements are clearly labelled.
+- Analytics reconcile with valid event records and verified orders.
+- Invalid and automated click patterns are handled according to documented rules.
+
+Social:
+- Users can only edit/delete content they own or are authorized to moderate.
+- Product tags always resolve to current product data.
+- Sold-out products cannot be purchased.
+- Feed pagination does not repeatedly return the same items unexpectedly.
+- Reports and moderation actions work.
+- Private data is not exposed in public feed responses.
+- Upload failures and processing states are handled safely.
+
+Trending/best sellers:
+- Best sellers are calculated from eligible verified purchases within a defined window.
+- Cancelled, refunded, or fraudulent orders are treated according to documented rules.
+- Duplicate views and likes do not inflate metrics without limit.
+- Sponsored ranking is distinguished from organic ranking.
+
+Delivery:
+- Only authorized users can view an order's tracking data.
+- Provider webhooks are authenticated and idempotent.
+- Stale or invalid location updates are handled correctly.
+- No fake live location is shown.
+- Status changes follow valid transitions.
+- A failed real-time connection has a useful fallback.
+
+Shared security:
+- Test unauthenticated and unauthorized requests.
+- Validate all user-controlled input.
+- Prevent cross-vendor and cross-customer data access.
+- Keep secrets out of client bundles and repository history.
+- Financial calculations use safe precision.
+- Error messages do not reveal secrets or sensitive internal details.
+
+============================================================
+PART 10 — COPILOT'S FIRST TASK
+============================================================
+
+Start by auditing the existing Velmora project. Do not immediately implement all features.
+
+Return a report with:
+1. Existing technology stack and project structure.
+2. Whether backend, database, authentication, products, orders, and payment flows already exist.
+3. Existing APIs and integrations, if any.
+4. What can be reused.
+5. Main security, data, and architecture gaps.
+6. Recommended architecture based on the actual project—not assumptions.
+7. A phased plan with small, testable milestones.
+8. Any required third-party accounts, provider choices, credentials, or decisions.
+9. The files you propose to change in Phase 1.
+
+Wait for approval before major modifications.
+
+After approval, implement only the agreed phase. Explain any necessary setup in beginner-friendly language. Avoid unnecessary terminal commands. Run the available tests and report the actual results. Never claim that a feature, API, payment, GPS feed, or deployment works unless it has been verified.
+
+END OF SPECIFICATION

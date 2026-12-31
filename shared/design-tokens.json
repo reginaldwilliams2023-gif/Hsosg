@@ -1,0 +1,42 @@
+{
+  "name": "Velmora",
+  "colors": {
+    "obsidian": "#050812",
+    "deepNavy": "#080F1E",
+    "elevatedNavy": "#0B1426",
+    "secondaryPanel": "#101C32",
+    "cyan": "#00D9FF",
+    "emerald": "#00E6A0",
+    "violet": "#783CFF",
+    "softWhite": "#F4F7FF",
+    "mutedSilver": "#A6B2C8",
+    "border": "rgba(128,165,220,0.17)"
+  },
+  "typography": {
+    "body": "Inter",
+    "display": "Space Grotesk"
+  },
+  "spacing": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "8": 32,
+    "10": 40,
+    "12": 48,
+    "16": 64
+  },
+  "radii": {
+    "small": 12,
+    "medium": 20,
+    "large": 30,
+    "pill": 999
+  },
+  "motion": {
+    "fast": 180,
+    "normal": 280,
+    "easing": "cubic-bezier(0.2, 0.75, 0.25, 1)"
+  }
+}

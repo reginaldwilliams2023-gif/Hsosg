@@ -1,0 +1,79 @@
+:root {
+  /* Velmora brand palette */
+  --vm-color-obsidian: #031D17;
+  --vm-color-deep-navy: #030B18;
+  --vm-color-elevated-navy: #063B29;
+  --vm-color-secondary-panel: #0A3024;
+  --vm-color-cyan: #087BFF;
+  --vm-color-emerald: #00D66B;
+  --vm-color-violet: #713BFF;
+  --vm-color-soft-white: #f4f7ff;
+  --vm-color-muted-silver: #a6b2c8;
+  --vm-color-border: rgba(0, 214, 107, 0.17);
+
+  /* Shared semantic aliases */
+  --vm-bg: var(--vm-color-obsidian);
+  --vm-bg-elevated: var(--vm-color-elevated-navy);
+  --vm-bg-overlay: rgba(3, 29, 23, 0.86);
+  --vm-text: var(--vm-color-soft-white);
+  --vm-text-secondary: #d4ddf1;
+  --vm-text-muted: var(--vm-color-muted-silver);
+  --vm-text-inverse: var(--vm-color-obsidian);
+  --vm-brand: var(--vm-color-emerald);
+  --vm-brand-hover: #39FF14;
+  --vm-brand-active: #00B85C;
+  --vm-border: var(--vm-color-border);
+  --vm-border-focus: var(--vm-color-cyan);
+  --vm-success: var(--vm-color-emerald);
+  --vm-warning: #f5d58a;
+  --vm-danger: #ff677d;
+  --vm-info: var(--vm-color-cyan);
+
+  /* Shared spacing */
+  --vm-space-1: 4px;
+  --vm-space-2: 8px;
+  --vm-space-3: 12px;
+  --vm-space-4: 16px;
+  --vm-space-5: 20px;
+  --vm-space-6: 24px;
+  --vm-space-8: 32px;
+  --vm-space-10: 40px;
+  --vm-space-12: 48px;
+  --vm-space-16: 64px;
+
+  /* Shared radii */
+  --vm-radius-sm: 12px;
+  --vm-radius-md: 20px;
+  --vm-radius-lg: 30px;
+  --vm-radius-pill: 999px;
+
+  /* Shared typography */
+  --vm-font-body: "Inter", sans-serif;
+  --vm-font-display: "Space Grotesk", sans-serif;
+  --vm-font-size-xs: 12px;
+  --vm-font-size-sm: 14px;
+  --vm-font-size-md: 16px;
+  --vm-font-size-lg: 20px;
+  --vm-font-size-xl: 28px;
+  --vm-font-size-2xl: 40px;
+
+  /* Shared motion */
+  --vm-duration-fast: 180ms;
+  --vm-duration-normal: 280ms;
+  --vm-ease-standard: cubic-bezier(0.2, 0.75, 0.25, 1);
+
+  /* Shared gradients */
+  --vm-gradient-brand: linear-gradient(135deg, var(--vm-color-emerald) 0%, #39FF14 100%);
+  --vm-gradient-cosmic: linear-gradient(
+    135deg,
+    var(--vm-color-cyan) 0%,
+    #4285ff 32%,
+    var(--vm-color-violet) 100%
+  );
+
+  /* Shared elevation */
+  --vm-shadow-soft: 0 24px 80px rgba(0, 0, 0, 0.32);
+  --vm-shadow-brand: 0 18px 42px rgba(0, 214, 107, 0.18);
+  --vm-glow-cyan: 0 0 28px rgba(8, 123, 255, 0.16);
+  --vm-glow-emerald: 0 0 28px rgba(0, 214, 107, 0.18);
+}

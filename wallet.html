@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Velmora Wallet</title>
+  <link rel="stylesheet" href="/platform.css">
+</head>
+<body data-platform-page="wallet">
+  <header class="platform-nav">
+    <a class="platform-brand" href="/"><span>V</span> VELMORA</a>
+    <nav aria-label="Velmora vendor wallet"><a href="/advertising.html">Advertising</a><a href="/index.html">Marketplace</a><a href="/support.html">Support</a></nav>
+  </header>
+  <main class="platform-shell">
+    <section class="platform-hero">
+      <div><span class="platform-kicker">VENDOR WALLET</span><h1>Vendor earnings and payouts.</h1>
+        <p>Available earnings, pending settlement, withdrawals and campaign spending for approved vendors only.</p></div>
+    </section>
+    <section class="platform-grid">
+      <article class="platform-panel">
+        <span class="platform-kicker">AVAILABLE BALANCE</span><h2 id="walletAvailable">Loading…</h2>
+        <span class="platform-kicker">PENDING EARNINGS</span><h2 id="walletPending">Loading…</h2>
+        <p class="platform-note" id="walletStatus">Checking vendor wallet…</p>
+        <a class="platform-secondary" href="/index.html" id="walletTransactionsCsv">Download transaction CSV</a>
+      </article>
+      <article class="platform-panel">
+        <span class="platform-kicker">WALLET ACTIVITY</span><h2>Recent transactions</h2>
+        <div id="walletTransactions" class="campaign-list">Loading activity…</div>
+      </article>
+    </section>
+    <section class="platform-grid">
+      <article class="platform-panel">
+        <span class="platform-kicker">VERIFIED BANK ACCOUNT</span><h2>Paystack bank payouts</h2>
+        <form id="vendorBankForm" class="platform-form">
+          <label>Bank name<input name="bankName" maxlength="120" required></label>
+          <label>Bank code<input name="bankCode" maxlength="20" required placeholder="Paystack bank code"></label>
+          <label>Account number<input name="accountNumber" inputmode="numeric" minlength="10" maxlength="10" required></label>
+          <button class="platform-primary" type="submit">Verify and save bank account</button>
+        </form>
+        <div id="vendorBankList" class="campaign-list"></div>
+      </article>
+      <article class="platform-panel">
+        <span class="platform-kicker">WITHDRAW FUNDS</span><h2>Vendor payout</h2>
+        <form id="vendorWithdrawalForm" class="platform-form">
+          <label>Bank account<select name="bankAccountId" id="withdrawalBank" required></select></label>
+          <label>Amount (NGN)<input name="amount" type="number" min="100" max="10000000" step="100" required></label>
+          <button class="platform-primary" type="submit">Request withdrawal</button>
+        </form>
+        <div id="vendorWithdrawalList" class="campaign-list"></div>
+      </article>
+    </section>
+  </main>
+  <div id="platformToast" class="platform-toast" role="status" aria-live="polite"></div>
+  <script src="/supabase-config.js"></script>
+  <script type="module" src="/platform.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Velmora Live Delivery Tracking</title>
+  <link rel="stylesheet" href="/platform.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body data-platform-page="tracking">
+  <header class="platform-nav">
+    <a class="platform-brand" href="/"><span>V</span> VELMORA</a>
+    <nav aria-label="Velmora platform">
+      <a class="active" href="/tracking.html">Tracking</a>
+      <a href="/advertising.html">Advertising</a>
+      <a href="/index.html#sell">Sell</a>
+    </nav>
+  </header>
+  <main class="platform-shell">
+    <section class="platform-hero">
+      <div><span class="platform-kicker">LIVE DELIVERY</span><h1>Follow your order in real time.</h1>
+        <p>Location updates are shown only through authorised order access. Route estimates depend on provider and driver data.</p></div>
+    </section>
+    <section class="tracking-layout">
+      <article class="platform-panel tracking-controls">
+        <div class="panel-heading"><div><span class="platform-kicker">ORDER TRACKING</span><h2>Find a delivery</h2></div></div>
+        <form id="trackingLookup" class="platform-form">
+          <label>Order ID<input name="orderId" required placeholder="Paste your order UUID"></label>
+          <button class="platform-primary" type="submit">Load live tracking</button>
+        </form>
+        <div id="trackingSummary" class="tracking-summary">Enter an authorised order ID to begin.</div>
+        <form id="routeForm" class="platform-form" hidden>
+          <h3>Delivery route</h3>
+          <label>Pickup address<input name="originLabel" placeholder="Search a pickup location"></label>
+          <button class="platform-secondary" type="button" data-geocode="origin">Locate pickup</button>
+          <label>Destination address<input name="destinationLabel" placeholder="Search a delivery address"></label>
+          <button class="platform-secondary" type="button" data-geocode="destination">Locate destination</button>
+        </form>
+        <form id="locationForm" class="platform-form" hidden>
+          <h3>Send authorised location update</h3>
+          <button id="gpsCapture" class="platform-secondary" type="button">Use my current GPS location</button>
+          <small id="gpsStatus" class="tracking-summary"></small>
+          <div class="form-row">
+            <label>Latitude<input name="latitude" type="number" min="-90" max="90" step="any" required></label>
+            <label>Longitude<input name="longitude" type="number" min="-180" max="180" step="any" required></label>
+          </div>
+          <label>Status
+            <select name="status" required>
+              <option value="confirmed">Confirmed</option>
+              <option value="picked_up">Picked up</option>
+              <option value="in_transit">In transit</option>
+              <option value="nearby">Nearby</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </label>
+          <label>Estimated arrival<input name="etaAt" type="datetime-local"></label>
+          <button class="platform-primary" type="submit">Publish location update</button>
+        </form>
+      </article>
+      <article class="platform-panel map-panel">
+        <div id="deliveryMap" aria-label="Interactive delivery route map"></div>
+        <div class="map-toolbar" aria-label="Map view">
+          <button type="button" data-map-view="roadmap">Map</button>
+          <button type="button" data-map-view="satellite">Satellite</button>
+        </div>
+        <div class="map-attribution">Map data © Google or OpenStreetMap fallback</div>
+      </article>
+    </section>
+  </main>
+  <div id="platformToast" class="platform-toast" role="status" aria-live="polite"></div>
+  <script src="/supabase-config.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/platform.js"></script>
+</body>
+</html>

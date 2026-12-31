@@ -1,0 +1,28 @@
+{
+	"folders": [
+		{
+			"path": "../ALCHEMIST/public/Jarvis/.vscode"
+		},
+		{
+			"path": "../ALCHEMIST/public/Jarvis/index.html"
+		},
+		{
+			"path": "../ALCHEMIST/public/Jarvis/Novaship"
+		},
+		{
+			"path": "../ALCHEMIST/public/Jarvis/the parfit spot rsu"
+		},
+		{
+			"path": "../ALCHEMIST/public/Jarvis/velmora"
+		},
+		{
+			"path": "../ALCHEMIST/public/Jarvis"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "Velmora"
+	}
+}

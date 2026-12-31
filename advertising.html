@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Velmora Advertising</title>
+  <link rel="stylesheet" href="/platform.css">
+</head>
+<body data-platform-page="advertising">
+  <header class="platform-nav">
+    <a class="platform-brand" href="/"><span>V</span> VELMORA</a>
+    <nav aria-label="Velmora platform">
+      <a href="/tracking.html">Tracking</a>
+      <a class="active" href="/advertising.html">Advertising</a>
+      <a href="/index.html#sell">Sell</a>
+    </nav>
+  </header>
+  <main class="platform-shell">
+    <section class="platform-hero">
+      <div>
+        <span class="platform-kicker">VELMORA PERFORMANCE</span>
+        <h1>Promote products with control.</h1>
+        <p>Build approved campaigns, review actual analytics, and keep every sponsored placement clearly labelled.</p>
+      </div>
+      <div class="hero-status"><strong id="campaignCount">0</strong><span>campaigns</span></div>
+    </section>
+
+    <section class="platform-panel analytics-panel">
+      <div class="panel-heading">
+        <div><span class="platform-kicker">ADVERTISING ANALYTICS</span><h2>Campaign report</h2></div>
+        <form id="analyticsRange" class="analytics-range">
+          <label>From<input name="from" type="date"></label>
+          <label>To<input name="to" type="date"></label>
+          <button class="platform-secondary" type="submit">Apply</button>
+        </form>
+      </div>
+      <div id="analyticsMetrics" class="analytics-metrics">
+        <div class="analytics-placeholder">Select a campaign below to view verified analytics.</div>
+      </div>
+      <div id="analyticsChart" class="analytics-chart" aria-label="Campaign performance chart"></div>
+    </section>
+
+    <section class="platform-grid">
+      <article class="platform-panel">
+        <div class="panel-heading"><div><span class="platform-kicker">BOOST POST</span><h2>Create campaign</h2></div></div>
+        <form id="campaignForm" class="platform-form">
+          <label>Campaign name<input name="name" required maxlength="120" placeholder="Summer collection launch"></label>
+          <label>Product<select name="productId" id="campaignProduct" required><option value="">Select a published product</option></select></label>
+          <label>Advertising objective
+            <select name="objective" required>
+              <option value="visibility">Increase product visibility</option>
+              <option value="views">Get more product views</option>
+              <option value="enquiries">Generate customer enquiries</option>
+              <option value="profile_visits">Increase profile visits</option>
+              <option value="followers">Increase followers</option>
+              <option value="clicks">Generate product clicks</option>
+              <option value="purchases">Increase purchases</option>
+            </select>
+          </label>
+          <label>Target audience<input name="audience" maxlength="500" placeholder="Shoppers interested in premium lifestyle products"></label>
+          <div class="form-row">
+            <label>Countries<input name="countries" placeholder="Nigeria, Ghana"></label>
+            <label>Regions<input name="regions" placeholder="Lagos, Accra"></label>
+          </div>
+          <label>Customer interests<input name="interests" placeholder="fashion, beauty, accessories"></label>
+          <div class="form-row">
+            <label>Budget (NGN)<input name="budget" type="number" min="100" max="100000000" step="100" required value="10000"></label>
+            <label>Start date<input name="startAt" type="datetime-local" required></label>
+            <label>End date<input name="endAt" type="datetime-local" required></label>
+          </div>
+          <button class="platform-primary" type="submit">Submit for moderation</button>
+          <p class="platform-note" id="campaignNote">Campaigns are not charged until a verified payment provider is connected.</p>
+        </form>
+      </article>
+
+      <article class="platform-panel">
+        <div class="panel-heading"><div><span class="platform-kicker">CAMPAIGN CENTRE</span><h2>Performance</h2></div>
+          <button class="platform-secondary" id="refreshCampaigns" type="button">Refresh</button></div>
+        <div id="campaignList" class="campaign-list" role="status">Loading campaigns…</div>
+      </article>
+    </section>
+
+    <section class="platform-panel admin-panel" id="adminCampaignPanel">
+      <div class="panel-heading">
+        <div>
+          <span class="platform-kicker">VELMORA ADMINISTRATION</span>
+          <h2>Advertisement review</h2>
+        </div>
+      </div>
+      <p class="platform-note" id="adminCampaignStatus" role="status">Checking administrator access…</p>
+      <div id="adminCampaignList" class="campaign-list"></div>
+    </section>
+  </main>
+  <div id="platformToast" class="platform-toast" role="status" aria-live="polite"></div>
+  <script src="/supabase-config.js"></script>
+  <script type="module" src="/platform.js"></script>
+</body>
+</html>
